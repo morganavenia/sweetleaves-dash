@@ -1,0 +1,758 @@
+{
+  "meta": {
+    "client": "Sweetleaves",
+    "title": "Paid Media Performance",
+    "year": 2026,
+    "generated": "2026-06-18",
+    "weeksReported": 12,
+    "lastWeek": {
+      "id": "W24",
+      "label": "Jun 15 - 21"
+    }
+  },
+  "weeks": [
+    {
+      "id": "W13",
+      "label": "Mar 30 - Apr 5"
+    },
+    {
+      "id": "W14",
+      "label": "Apr 6 - 12"
+    },
+    {
+      "id": "W15",
+      "label": "Apr 13 - 19"
+    },
+    {
+      "id": "W16",
+      "label": "Apr 20 - 26"
+    },
+    {
+      "id": "W17",
+      "label": "Apr 27 - May 3"
+    },
+    {
+      "id": "W18",
+      "label": "May 4 - 10"
+    },
+    {
+      "id": "W19",
+      "label": "May 11 - 17"
+    },
+    {
+      "id": "W20",
+      "label": "May 18 - 24"
+    },
+    {
+      "id": "W21",
+      "label": "May 25 - 31"
+    },
+    {
+      "id": "W22",
+      "label": "Jun 1 - 7"
+    },
+    {
+      "id": "W23",
+      "label": "Jun 8 - 14"
+    },
+    {
+      "id": "W24",
+      "label": "Jun 15 - 21"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "GA4|Sessions",
+      "source": "GA4",
+      "name": "Sessions",
+      "values": [
+        2965,
+        3084,
+        3204,
+        3374,
+        2669,
+        2517,
+        2553,
+        2547,
+        2432,
+        2833,
+        2784,
+        1156
+      ],
+      "ytd": 32118,
+      "qtd": 32118
+    },
+    {
+      "key": "GA4|Engaged Sessions",
+      "source": "GA4",
+      "name": "Engaged Sessions",
+      "values": [
+        2479,
+        3074,
+        2668,
+        2474,
+        2031,
+        1772,
+        1863,
+        1899,
+        1783,
+        2103,
+        2027,
+        570
+      ],
+      "ytd": 24743,
+      "qtd": 24743
+    },
+    {
+      "key": "GA4|Engagement Rate",
+      "source": "GA4",
+      "name": "Engagement Rate",
+      "values": [
+        83.61,
+        99.68,
+        83.27,
+        73.33,
+        76.1,
+        70.4,
+        72.97,
+        74.56,
+        73.31,
+        74.23,
+        58.98,
+        49.31
+      ],
+      "ytd": 74.1,
+      "qtd": 73.4
+    },
+    {
+      "key": "GA4|Avg Engagement Time (sec)",
+      "source": "GA4",
+      "name": "Avg Engagement Time (sec)",
+      "values": [
+        53,
+        48,
+        51,
+        44,
+        49,
+        44,
+        53,
+        52,
+        66,
+        52,
+        45,
+        33
+      ],
+      "ytd": 43,
+      "qtd": 43
+    },
+    {
+      "key": "GA4|New Users",
+      "source": "GA4",
+      "name": "New Users",
+      "values": [
+        1794,
+        1866,
+        1967,
+        2099,
+        1649,
+        1543,
+        1558,
+        1555,
+        1550,
+        1802,
+        1761,
+        902
+      ],
+      "ytd": 20046,
+      "qtd": 20046
+    },
+    {
+      "key": "GA4|Returning Users",
+      "source": "GA4",
+      "name": "Returning Users",
+      "values": [
+        587,
+        580,
+        621,
+        641,
+        258,
+        452,
+        481,
+        474,
+        425,
+        508,
+        499,
+        677
+      ],
+      "ytd": 6203,
+      "qtd": 6203
+    },
+    {
+      "key": "GA4|% New Users",
+      "source": "GA4",
+      "name": "% New Users",
+      "values": [
+        60.5,
+        60.5,
+        61.4,
+        62.2,
+        61.8,
+        61.3,
+        61,
+        61.1,
+        63.7,
+        63.6,
+        63.3,
+        78
+      ],
+      "ytd": 63.2,
+      "qtd": 63.4
+    },
+    {
+      "key": "GA4|Add to Carts",
+      "source": "GA4",
+      "name": "Add to Carts",
+      "values": [
+        235,
+        258,
+        257,
+        197,
+        209,
+        178,
+        265,
+        259,
+        188,
+        277,
+        216,
+        76
+      ],
+      "ytd": 2615,
+      "qtd": 2615
+    },
+    {
+      "key": "GA4|Begin Checkouts",
+      "source": "GA4",
+      "name": "Begin Checkouts",
+      "values": [
+        174,
+        174,
+        158,
+        130,
+        135,
+        116,
+        168,
+        145,
+        107,
+        157,
+        135,
+        41
+      ],
+      "ytd": 1640,
+      "qtd": 1640
+    },
+    {
+      "key": "GA4|Purchases",
+      "source": "GA4",
+      "name": "Purchases",
+      "values": [
+        82,
+        99,
+        85,
+        64,
+        76,
+        61,
+        96,
+        85,
+        70,
+        87,
+        87,
+        26
+      ],
+      "ytd": 918,
+      "qtd": 918
+    },
+    {
+      "key": "GA4|Session Conversion Rate",
+      "source": "GA4",
+      "name": "Session Conversion Rate",
+      "values": [
+        2.8,
+        3.2,
+        2.7,
+        1.9,
+        2.8,
+        2.4,
+        3.8,
+        3.3,
+        2.9,
+        3.1,
+        3.1,
+        2.2
+      ],
+      "ytd": 2.9,
+      "qtd": 2.9
+    },
+    {
+      "key": "GA4|Purchase Revenue",
+      "source": "GA4",
+      "name": "Purchase Revenue",
+      "values": [
+        2976,
+        9065,
+        7421,
+        6708,
+        8976,
+        6342,
+        9054,
+        8342,
+        6241,
+        6663,
+        6883,
+        2378
+      ],
+      "ytd": 81048,
+      "qtd": 81048
+    },
+    {
+      "key": "GA4|Average Order Value (AOV)",
+      "source": "GA4",
+      "name": "Average Order Value (AOV)",
+      "values": [
+        36.29,
+        91.57,
+        87.3,
+        104.81,
+        118.11,
+        103.97,
+        94.31,
+        98.14,
+        89.16,
+        76.58,
+        79.11,
+        91.46
+      ],
+      "ytd": 88.29,
+      "qtd": 88.29
+    },
+    {
+      "key": "Google Ads|Impressions",
+      "source": "Google Ads",
+      "name": "Impressions",
+      "values": [
+        1704,
+        1532,
+        2122,
+        2623,
+        972,
+        3635,
+        6246,
+        3155,
+        4388,
+        4568,
+        5286,
+        1429
+      ],
+      "ytd": 37660,
+      "qtd": 37660
+    },
+    {
+      "key": "Google Ads|Clicks",
+      "source": "Google Ads",
+      "name": "Clicks",
+      "values": [
+        89,
+        159,
+        312,
+        193,
+        124,
+        154,
+        169,
+        172,
+        189,
+        218,
+        212,
+        81
+      ],
+      "ytd": 2072,
+      "qtd": 2072
+    },
+    {
+      "key": "Google Ads|CTR",
+      "source": "Google Ads",
+      "name": "CTR",
+      "values": [
+        5.22,
+        10.38,
+        14.7,
+        7.36,
+        12.76,
+        4.24,
+        2.71,
+        5.45,
+        4.22,
+        4.77,
+        4.01,
+        5.67
+      ],
+      "ytd": 5.5,
+      "qtd": 5.5
+    },
+    {
+      "key": "Google Ads|Avg CPC",
+      "source": "Google Ads",
+      "name": "Avg CPC",
+      "values": [
+        2.05,
+        2.9,
+        1.38,
+        1.77,
+        1.35,
+        3.55,
+        2.67,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ytd": 2.29,
+      "qtd": 2.29
+    },
+    {
+      "key": "Google Ads|Cost",
+      "source": "Google Ads",
+      "name": "Cost",
+      "values": [
+        183,
+        461,
+        430,
+        342,
+        168,
+        546,
+        451,
+        544,
+        445,
+        496,
+        476,
+        193
+      ],
+      "ytd": 4735,
+      "qtd": 4735
+    },
+    {
+      "key": "Google Ads|Search Impression Share",
+      "source": "Google Ads",
+      "name": "Search Impression Share",
+      "values": [
+        22.01,
+        18.29,
+        16.41,
+        26.58,
+        24.76,
+        19.71,
+        26.95,
+        37.46,
+        38.77,
+        33.44,
+        30.13,
+        26.77
+      ],
+      "ytd": 26.8,
+      "qtd": 27.2
+    },
+    {
+      "key": "Google Ads|Search Lost IS (Budget)",
+      "source": "Google Ads",
+      "name": "Search Lost IS (Budget)",
+      "values": [
+        1.6,
+        45.04,
+        23.95,
+        12.02,
+        25.68,
+        53.39,
+        19.66,
+        27.8,
+        15.21,
+        10,
+        11.12,
+        19.09
+      ],
+      "ytd": 22,
+      "qtd": 23.7
+    },
+    {
+      "key": "Google Ads|Search Lost IS (Rank)",
+      "source": "Google Ads",
+      "name": "Search Lost IS (Rank)",
+      "values": [
+        76.39,
+        36.67,
+        59.64,
+        61.4,
+        49.57,
+        26.9,
+        53.39,
+        34.74,
+        46.03,
+        56.6,
+        58.75,
+        54.14
+      ],
+      "ytd": 51.2,
+      "qtd": 49.1
+    },
+    {
+      "key": "Dutchie|Conversions (Purchases)",
+      "source": "Dutchie",
+      "name": "Conversions (Purchases)",
+      "values": [
+        1,
+        1,
+        3,
+        5,
+        2,
+        3,
+        5,
+        3,
+        6,
+        5,
+        6,
+        null
+      ],
+      "ytd": 40,
+      "qtd": 40
+    },
+    {
+      "key": "Google Ads|Conversion Rate",
+      "source": "Google Ads",
+      "name": "Conversion Rate",
+      "values": [
+        1.1,
+        0.6,
+        1,
+        2.6,
+        1.6,
+        1.9,
+        3,
+        1.74,
+        3.06,
+        2.29,
+        2.83,
+        0
+      ],
+      "ytd": 1.9,
+      "qtd": 1.9
+    },
+    {
+      "key": "Google Ads|Cost / Conversion (CPA)",
+      "source": "Google Ads",
+      "name": "Cost / Conversion (CPA)",
+      "values": [
+        182.53,
+        461.18,
+        143.41,
+        68.39,
+        83.82,
+        182.09,
+        90.13,
+        181,
+        77,
+        99,
+        79,
+        null
+      ],
+      "ytd": 119.01,
+      "qtd": 119.01
+    },
+    {
+      "key": "Google Ads|Conversion Value",
+      "source": "Google Ads",
+      "name": "Conversion Value",
+      "values": [
+        184,
+        53,
+        368,
+        559,
+        186,
+        372,
+        518,
+        533,
+        1020,
+        814,
+        464,
+        null
+      ],
+      "ytd": 3793,
+      "qtd": 5071
+    },
+    {
+      "key": "Google Ads|ROAS",
+      "source": "Google Ads",
+      "name": "ROAS",
+      "values": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        null
+      ],
+      "ytd": 1,
+      "qtd": 1
+    },
+    {
+      "key": "Google Ads|Brand — Cost",
+      "source": "Google Ads",
+      "name": "Brand — Cost",
+      "values": [
+        66,
+        87,
+        86,
+        73,
+        79,
+        96,
+        44,
+        281,
+        217,
+        244,
+        240,
+        null
+      ],
+      "ytd": 1512,
+      "qtd": 1512
+    },
+    {
+      "key": "Google Ads|Brand — Conv Value",
+      "source": "Google Ads",
+      "name": "Brand — Conv Value",
+      "values": [
+        184,
+        53,
+        368,
+        559,
+        186,
+        114,
+        81,
+        331,
+        1020,
+        814,
+        411,
+        null
+      ],
+      "ytd": 4121,
+      "qtd": 4121
+    },
+    {
+      "key": "Google Ads|Brand — ROAS",
+      "source": "Google Ads",
+      "name": "Brand — ROAS",
+      "values": [
+        3,
+        1,
+        4,
+        8,
+        2,
+        1,
+        2,
+        1,
+        5,
+        3,
+        2,
+        null
+      ],
+      "ytd": 3,
+      "qtd": 3
+    },
+    {
+      "key": "Google Ads|Non-Brand — Cost",
+      "source": "Google Ads",
+      "name": "Non-Brand — Cost",
+      "values": [
+        117,
+        374,
+        344,
+        269,
+        89,
+        450,
+        407,
+        264,
+        228,
+        252,
+        236,
+        null
+      ],
+      "ytd": 3030,
+      "qtd": 3030
+    },
+    {
+      "key": "Google Ads|Non-Brand — Conv Value",
+      "source": "Google Ads",
+      "name": "Non-Brand — Conv Value",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        258,
+        97,
+        202,
+        null,
+        null,
+        53,
+        null
+      ],
+      "ytd": 610,
+      "qtd": null
+    },
+    {
+      "key": "Google Ads|Non-Brand — ROAS",
+      "source": "Google Ads",
+      "name": "Non-Brand — ROAS",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
+        1,
+        null,
+        null,
+        0,
+        null
+      ],
+      "ytd": 0,
+      "qtd": null
+    },
+    {
+      "key": "ROI|ROI (+$500 retainer per week)",
+      "source": "ROI",
+      "name": "ROI (+$500 retainer per week)",
+      "values": [
+        0.27,
+        0.06,
+        0.4,
+        0.66,
+        0.28,
+        0.36,
+        0.54,
+        0.51,
+        1.08,
+        0.82,
+        null,
+        null
+      ],
+      "ytd": 0.72,
+      "qtd": 0.97
+    }
+  ]
+}

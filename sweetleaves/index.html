@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sweetleaves · Paid Media Command</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0c1410; --panel:#111d17; --panel2:#16271e; --line:#23362b;
+    --txt:#e8f0ea; --mut:#8aa597; --dim:#5f7a6c;
+    --accent:#3ddc84; --accent2:#7bdfff; --gold:#e7c069;
+    --up:#3ddc84; --down:#ff6b6b;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;
+    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:6px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#1f9c5c);color:#06140c;font-weight:800;font-size:20px}
+  .brand h1{font-size:19px;margin:0;letter-spacing:.2px}
+  .brand .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .period{text-align:right;font-size:12.5px;color:var(--mut);line-height:1.5}
+  .period b{color:var(--txt)}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+  nav.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--mut);
+    padding:9px 15px;border-radius:999px;font-size:13px;cursor:pointer;transition:.15s;font-weight:500}
+  nav.tabs button:hover{color:var(--txt);border-color:var(--dim)}
+  nav.tabs button.active{background:var(--accent);color:#06140c;border-color:var(--accent);font-weight:700}
+  .tab{display:none}
+  .tab.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .section-title{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--dim);
+    margin:26px 2px 12px;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
+  .card .lbl{font-size:11.5px;color:var(--mut);letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+  .card .val{font-size:25px;font-weight:700;margin-top:8px;letter-spacing:.2px}
+  .card .meta{margin-top:7px;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .delta{font-weight:700;font-size:12px;padding:1px 7px;border-radius:999px}
+  .delta.up{color:var(--up);background:rgba(61,220,132,.12)}
+  .delta.down{color:var(--down);background:rgba(255,107,107,.12)}
+  .delta.flat{color:var(--mut);background:rgba(138,165,151,.12)}
+  .src{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+  .chartcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 10px}
+  .chartcard h3{margin:0 0 2px;font-size:14px}
+  .chartcard .cap{color:var(--mut);font-size:11.5px;margin:0 0 12px}
+  .chartbox{position:relative;height:260px}
+  .chartbox.tall{height:300px}
+  table.mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  table.mini th,table.mini td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.mini th:first-child,table.mini td:first-child{text-align:left;color:var(--mut)}
+  table.mini th{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px}
+  table.mini td b{color:var(--txt)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:11.5px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .note{color:var(--gold);font-size:11.5px;background:rgba(231,192,105,.07);border:1px solid rgba(231,192,105,.2);
+    border-radius:8px;padding:8px 12px;margin-top:14px}
+  #err{display:none;padding:40px;text-align:center;color:var(--down)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Sweetleaves <span style="color:var(--accent)">·</span> Paid Media Command</h1>
+        <div class="sub" id="sub">Loading…</div>
+      </div>
+    </div>
+    <div class="period" id="period"></div>
+  </header>
+
+  <nav class="tabs" id="tabnav"></nav>
+
+  <div id="err">Couldn't load <code>data/sweetleaves.json</code>. Run <code>node build/parse-report.mjs</code> first.</div>
+
+  <section class="tab" data-tab="overview"></section>
+  <section class="tab" data-tab="revenue"></section>
+  <section class="tab" data-tab="paid"></section>
+  <section class="tab" data-tab="traffic"></section>
+
+  <footer>
+    <div id="foot-left"></div>
+    <div>Sources: GA4 · Google Ads · Dutchie</div>
+  </footer>
+</div>
+
+<script>
+const TABS=[
+  {id:"overview",label:"Executive Summary"},
+  {id:"revenue",label:"Revenue & ROAS"},
+  {id:"paid",label:"Paid Media"},
+  {id:"traffic",label:"Traffic & Acquisition"},
+];
+
+// chart palette
+const C={accent:"#3ddc84",accent2:"#7bdfff",gold:"#e7c069",red:"#ff6b6b",mut:"#8aa597",grid:"rgba(255,255,255,.05)"};
+Chart.defaults.color="#8aa597";
+Chart.defaults.font.family="-apple-system,Segoe UI,Roboto,sans-serif";
+Chart.defaults.font.size=11;
+
+let DATA=null, WK=[];
+
+const byKey={};
+function m(key){return byKey[key]||{values:[],ytd:null,qtd:null,name:key};}
+
+// ---- formatting ----
+function fmt(name,v){
+  if(v==null||Number.isNaN(v))return "—";
+  const n=name.toLowerCase();
+  if(n.includes("roas"))return (Math.round(v*100)/100)+"x";
+  if(n.includes("time"))return v>=60?Math.floor(v/60)+":"+String(Math.round(v%60)).padStart(2,"0"):":"+String(Math.round(v)).padStart(2,"0");
+  const isPct=/rate|%|share|ctr|lost is/.test(n);
+  if(isPct)return (Math.round(v*10)/10)+"%";
+  const isCur=/revenue|cost|cpc|cpa|value|aov|roi|retainer/.test(n);
+  if(isCur)return "$"+v.toLocaleString("en-US",{maximumFractionDigits:v<100?2:0});
+  return v.toLocaleString("en-US",{maximumFractionDigits:0});
+}
+function deltaPct(arr){
+  const a=[...arr].filter(x=>x!=null);
+  if(a.length<2)return null;
+  const last=a[a.length-1],prev=a[a.length-2];
+  if(prev===0)return null;
+  return (last-prev)/Math.abs(prev)*100;
+}
+function deltaHtml(arr,goodUp=true){
+  const d=deltaPct(arr);
+  if(d==null)return '<span class="delta flat">— WoW</span>';
+  const up=d>=0;const good=goodUp?up:!up;
+  const cls=Math.abs(d)<0.05?"flat":(good?"up":"down");
+  const sign=up?"▲":"▼";
+  return `<span class="delta ${cls}">${sign} ${Math.abs(d).toFixed(1)}% WoW</span>`;
+}
+function latest(arr){const a=[...arr].filter(x=>x!=null);return a.length?a[a.length-1]:null;}
+
+// ---- KPI card ----
+function kpi(label,key,{goodUp=true,showYtd=true,srcLabel}={}){
+  const met=m(key);
+  const val=latest(met.values);
+  const src=srcLabel||met.source||"";
+  const ytd=showYtd&&met.ytd!=null?`<span>YTD ${fmt(met.name,met.ytd)}</span>`:"";
+  return `<div class="card">
+    <div class="lbl">${label}${src?`<span class="src">${src}</span>`:""}</div>
+    <div class="val">${fmt(met.name,val)}</div>
+    <div class="meta">${deltaHtml(met.values,goodUp)}${ytd}</div>
+  </div>`;
+}
+
+// ---- chart builders ----
+const charts=[];
+function mkChart(canvas,cfg){charts.push(new Chart(canvas,cfg));}
+function axisMoney(){return {ticks:{callback:v=>"$"+Number(v).toLocaleString()},grid:{color:C.grid}};}
+function baseScales(extra={}){return Object.assign({x:{grid:{display:false}},y:{grid:{color:C.grid},beginAtZero:true}},extra);}
+function lineDS(label,key,color,opt={}){
+  return Object.assign({label,data:m(key).values,borderColor:color,backgroundColor:color+"22",
+    tension:.32,borderWidth:2.4,pointRadius:2.5,pointHoverRadius:5,fill:opt.fill||false,yAxisID:opt.yAxisID||"y"},opt.ds||{});
+}
+function barDS(label,key,color,opt={}){
+  return Object.assign({type:"bar",label,data:m(key).values,backgroundColor:color,borderRadius:5,
+    maxBarThickness:34,yAxisID:opt.yAxisID||"y"},opt.ds||{});
+}
+function chartCard(title,cap,id,tall){
+  return `<div class="chartcard"><h3>${title}</h3><p class="cap">${cap}</p>
+    <div class="chartbox${tall?" tall":""}"><canvas id="${id}"></canvas></div></div>`;
+}
+const labels=()=>WK.map(w=>w.id);
+const tip=()=>({callbacks:{title:(it)=>{const w=WK[it[0].dataIndex];return w.id+" · "+w.label;}}});
+function dualAxis(rightFmt){return {y:{position:"left",grid:{color:C.grid},beginAtZero:true},
+  y1:{position:"right",grid:{display:false},beginAtZero:true,ticks:rightFmt?{callback:rightFmt}:{}}};}
+
+// ---- render tabs ----
+function renderOverview(el){
+  el.innerHTML=`
+   <div class="section-title">This week at a glance · ${DATA.meta.lastWeek.id} (${DATA.meta.lastWeek.label})</div>
+   <div class="kpis">
+     ${kpi("Purchase Revenue","GA4|Purchase Revenue")}
+     ${kpi("Ad Spend","Google Ads|Cost",{goodUp:false})}
+     ${kpi("Account ROAS","Google Ads|ROAS")}
+     ${kpi("Sessions","GA4|Sessions")}
+     ${kpi("Purchases","GA4|Purchases")}
+     ${kpi("ROI on Retainer","ROI|ROI (+$500 retainer per week)")}
+   </div>
+   <div class="grid g2" style="margin-top:14px">
+     ${chartCard("Revenue vs Ad Spend","Weekly GA4 purchase revenue against Google Ads cost","cOvRev",true)}
+     ${chartCard("Funnel Health","Sessions → Add to cart → Checkout → Purchase","cOvFunnel",true)}
+   </div>
+   <div class="section-title">Year to date</div>
+   <div id="ytdTable"></div>
+   <div class="note">Revenue shown is GA4 Purchase Revenue. A true Dutchie revenue export can be layered in as its own line whenever you're ready — the parser already has a slot for it.</div>`;
+
+  mkChart(cOvRev,{data:{labels:labels(),datasets:[
+      barDS("Revenue","GA4|Purchase Revenue",C.accent),
+      lineDS("Ad Spend","Google Ads|Cost",C.gold)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:baseScales({y:axisMoney()})}});
+
+  mkChart(cOvFunnel,{data:{labels:labels(),datasets:[
+      lineDS("Sessions","GA4|Sessions",C.accent2,{yAxisID:"y1"}),
+      lineDS("Add to Carts","GA4|Add to Carts",C.gold),
+      lineDS("Begin Checkouts","GA4|Begin Checkouts","#c98bff"),
+      lineDS("Purchases","GA4|Purchases",C.accent)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:Object.assign(baseScales(),dualAxis())}});
+
+  const rows=[
+    ["Revenue","GA4|Purchase Revenue"],["Ad Spend","Google Ads|Cost"],
+    ["Sessions","GA4|Sessions"],["New Users","GA4|New Users"],
+    ["Purchases","GA4|Purchases"],["Avg Order Value","GA4|Average Order Value (AOV)"],
+    ["Account ROAS","Google Ads|ROAS"],["Dutchie Conversions","Dutchie|Conversions (Purchases)"]];
+  document.getElementById("ytdTable").innerHTML=
+    `<table class="mini"><thead><tr><th>Metric</th><th>YTD</th><th>Latest wk</th></tr></thead><tbody>`+
+    rows.map(([l,k])=>{const mm=m(k);return `<tr><td>${l}</td><td><b>${fmt(mm.name,mm.ytd)}</b></td><td>${fmt(mm.name,latest(mm.values))}</td></tr>`;}).join("")+
+    `</tbody></table>`;
+}
+
+function renderRevenue(el){
+  el.innerHTML=`
+   <div class="section-title">Revenue & efficiency</div>
+   <div class="kpis">
+     ${kpi("Purchase Revenue","GA4|Purchase Revenue")}
+     ${kpi("Avg Order Value","GA4|Average Order Value (AOV)")}
+     ${kpi("Purchases","GA4|Purchases")}
+     ${kpi("Account ROAS","Google Ads|ROAS")}
+     ${kpi("Conversion Value","Google Ads|Conversion Value")}
+     ${kpi("Dutchie Conversions","Dutchie|Conversions (Purchases)")}
+   </div>
+   <div class="grid g2" style="margin-top:14px">
+     ${chartCard("Revenue & Average Order Value","Weekly revenue bars with AOV trend","cRevAov",true)}
+     ${chartCard("Ad Conversion Value vs Cost","With ROAS overlay","cRevRoas",true)}
+   </div>
+   <div class="grid g2">
+     ${chartCard("Brand vs Non-Brand ROAS","Return on ad spend by segment","cRevSeg",false)}
+     ${chartCard("Dutchie Conversions","Confirmed purchases attributed via Dutchie","cRevDutchie",false)}
+   </div>`;
+
+  mkChart(cRevAov,{data:{labels:labels(),datasets:[
+      barDS("Revenue","GA4|Purchase Revenue",C.accent),
+      lineDS("AOV","GA4|Average Order Value (AOV)",C.gold,{yAxisID:"y1"})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{grid:{display:false}},y:axisMoney(),y1:{position:"right",grid:{display:false},ticks:{callback:v=>"$"+v}}}}});
+
+  mkChart(cRevRoas,{data:{labels:labels(),datasets:[
+      barDS("Conv Value","Google Ads|Conversion Value",C.accent2),
+      barDS("Cost","Google Ads|Cost",C.gold),
+      lineDS("ROAS","Google Ads|ROAS",C.accent,{yAxisID:"y1"})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{grid:{display:false}},y:axisMoney(),y1:{position:"right",grid:{display:false},ticks:{callback:v=>v+"x"}}}}});
+
+  mkChart(cRevSeg,{data:{labels:labels(),datasets:[
+      lineDS("Brand ROAS","Google Ads|Brand — ROAS",C.accent),
+      lineDS("Non-Brand ROAS","Google Ads|Non-Brand — ROAS",C.accent2)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:baseScales({y:{grid:{color:C.grid},beginAtZero:true,ticks:{callback:v=>v+"x"}}})}});
+
+  mkChart(cRevDutchie,{data:{labels:labels(),datasets:[
+      barDS("Dutchie Conversions","Dutchie|Conversions (Purchases)",C.gold)]},
+    options:{plugins:{legend:{display:false},tooltip:tip()},scales:baseScales()}});
+}
+
+function renderPaid(el){
+  el.innerHTML=`
+   <div class="section-title">Google Ads · account totals</div>
+   <div class="kpis">
+     ${kpi("Cost","Google Ads|Cost",{goodUp:false})}
+     ${kpi("Clicks","Google Ads|Clicks")}
+     ${kpi("CTR","Google Ads|CTR")}
+     ${kpi("Avg CPC","Google Ads|Avg CPC",{goodUp:false})}
+     ${kpi("Conv Rate","Google Ads|Conversion Rate")}
+     ${kpi("CPA","Google Ads|Cost / Conversion (CPA)",{goodUp:false})}
+   </div>
+   <div class="grid g2" style="margin-top:14px">
+     ${chartCard("Impressions & Clicks","Reach against engaged clicks","cPdImp",true)}
+     ${chartCard("CPC & CTR","Cost per click against click-through rate","cPdCpc",true)}
+   </div>
+   <div class="grid g2">
+     ${chartCard("Cost vs Conversion Value","Spend efficiency week over week","cPdEff",false)}
+     ${chartCard("Brand vs Non-Brand Spend","Where the budget is going","cPdSeg",false)}
+   </div>
+   <div class="grid g2">
+     ${chartCard("Search Impression Share","Share of available search impressions captured","cPdSis",false)}
+     ${chartCard("Lost Impression Share","Lost to budget vs rank — the headroom story","cPdLost",false)}
+   </div>`;
+
+  mkChart(cPdImp,{data:{labels:labels(),datasets:[
+      barDS("Impressions","Google Ads|Impressions",C.accent2),
+      lineDS("Clicks","Google Ads|Clicks",C.accent,{yAxisID:"y1"})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:Object.assign(baseScales(),dualAxis())}});
+
+  mkChart(cPdCpc,{data:{labels:labels(),datasets:[
+      lineDS("Avg CPC","Google Ads|Avg CPC",C.gold),
+      lineDS("CTR","Google Ads|CTR",C.accent,{yAxisID:"y1"})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{grid:{display:false}},y:{grid:{color:C.grid},ticks:{callback:v=>"$"+v}},y1:{position:"right",grid:{display:false},ticks:{callback:v=>v+"%"}}}}});
+
+  mkChart(cPdEff,{data:{labels:labels(),datasets:[
+      barDS("Cost","Google Ads|Cost",C.gold),
+      barDS("Conv Value","Google Ads|Conversion Value",C.accent)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:baseScales({y:axisMoney()})}});
+
+  mkChart(cPdSeg,{data:{labels:labels(),datasets:[
+      barDS("Brand","Google Ads|Brand — Cost",C.accent,{ds:{stack:"s"}}),
+      barDS("Non-Brand","Google Ads|Non-Brand — Cost",C.accent2,{ds:{stack:"s"}})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{stacked:true,grid:{display:false}},y:Object.assign({stacked:true},axisMoney())}}});
+
+  mkChart(cPdSis,{data:{labels:labels(),datasets:[
+      lineDS("Impression Share","Google Ads|Search Impression Share",C.accent,{fill:true})]},
+    options:{plugins:{legend:{display:false},tooltip:tip()},
+      scales:baseScales({y:{grid:{color:C.grid},beginAtZero:true,ticks:{callback:v=>v+"%"}}})}});
+
+  mkChart(cPdLost,{data:{labels:labels(),datasets:[
+      barDS("Lost — Budget","Google Ads|Search Lost IS (Budget)",C.red,{ds:{stack:"l"}}),
+      barDS("Lost — Rank","Google Ads|Search Lost IS (Rank)",C.gold,{ds:{stack:"l"}})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:C.grid},ticks:{callback:v=>v+"%"}}}}});
+}
+
+function renderTraffic(el){
+  el.innerHTML=`
+   <div class="section-title">GA4 · site performance</div>
+   <div class="kpis">
+     ${kpi("Sessions","GA4|Sessions")}
+     ${kpi("Engaged Sessions","GA4|Engaged Sessions")}
+     ${kpi("Engagement Rate","GA4|Engagement Rate")}
+     ${kpi("New Users","GA4|New Users")}
+     ${kpi("% New Users","GA4|% New Users")}
+     ${kpi("Avg Engagement Time","GA4|Avg Engagement Time (sec)")}
+   </div>
+   <div class="grid g2" style="margin-top:14px">
+     ${chartCard("Sessions & Engagement","Total vs engaged sessions","cTrSess",true)}
+     ${chartCard("Conversion Funnel","Add to cart → checkout → purchase","cTrFunnel",true)}
+   </div>
+   <div class="grid g2">
+     ${chartCard("New vs Returning Users","Audience composition each week","cTrUsers",false)}
+     ${chartCard("Engagement & Session Conversion","Quality of the traffic","cTrEng",false)}
+   </div>`;
+
+  mkChart(cTrSess,{data:{labels:labels(),datasets:[
+      barDS("Sessions","GA4|Sessions",C.accent2),
+      lineDS("Engaged Sessions","GA4|Engaged Sessions",C.accent)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:baseScales()}});
+
+  mkChart(cTrFunnel,{data:{labels:labels(),datasets:[
+      barDS("Add to Carts","GA4|Add to Carts",C.accent2),
+      barDS("Begin Checkouts","GA4|Begin Checkouts",C.gold),
+      barDS("Purchases","GA4|Purchases",C.accent)]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},scales:baseScales()}});
+
+  mkChart(cTrUsers,{data:{labels:labels(),datasets:[
+      barDS("New","GA4|New Users",C.accent,{ds:{stack:"u"}}),
+      barDS("Returning","GA4|Returning Users",C.gold,{ds:{stack:"u"}})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:C.grid}}}}});
+
+  mkChart(cTrEng,{data:{labels:labels(),datasets:[
+      lineDS("Engagement Rate","GA4|Engagement Rate",C.accent),
+      lineDS("Session Conv Rate","GA4|Session Conversion Rate",C.gold,{yAxisID:"y1"})]},
+    options:{plugins:{legend:{position:"bottom"},tooltip:tip()},
+      scales:{x:{grid:{display:false}},y:{grid:{color:C.grid},ticks:{callback:v=>v+"%"}},y1:{position:"right",grid:{display:false},ticks:{callback:v=>v+"%"}}}}});
+}
+
+const RENDER={overview:renderOverview,revenue:renderRevenue,paid:renderPaid,traffic:renderTraffic};
+let rendered={};
+
+function show(id){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.t===id));
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.dataset.tab===id));
+  if(!rendered[id]){RENDER[id](document.querySelector(`.tab[data-tab="${id}"]`));rendered[id]=true;}
+}
+
+async function init(){
+  try{
+    const res=await fetch("data/sweetleaves.json?_="+Date.now());
+    if(!res.ok)throw new Error(res.status);
+    DATA=await res.json();
+  }catch(e){document.getElementById("err").style.display="block";return;}
+  WK=DATA.weeks;
+  DATA.metrics.forEach(x=>byKey[x.key]=x);
+
+  document.getElementById("sub").textContent=`${DATA.meta.title} · ${DATA.meta.year}`;
+  document.getElementById("period").innerHTML=
+    `Reporting through <b>${DATA.meta.lastWeek.id}</b> · ${DATA.meta.lastWeek.label}<br>${DATA.meta.weeksReported} weeks · updated ${DATA.meta.generated}`;
+  document.getElementById("foot-left").textContent=`Generated ${DATA.meta.generated} · ${DATA.meta.weeksReported} weeks of data`;
+
+  const nav=document.getElementById("tabnav");
+  nav.innerHTML=TABS.map(t=>`<button data-t="${t.id}">${t.label}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+  show("overview");
+}
+init();
+</script>
+</body>
+</html>

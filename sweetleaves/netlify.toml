@@ -1,0 +1,17 @@
+# Sweetleaves Paid Media Command — Netlify config
+# Static site. If you connect this folder to a Git repo, Netlify will
+# re-run the parser on every push so data.json always matches the CSV.
+# If you drag-and-drop the folder instead, the build step is skipped and
+# whatever data/sweetleaves.json is in the folder gets served as-is.
+
+[build]
+  command = "node build/parse-report.mjs"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"
